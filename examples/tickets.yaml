@@ -1,0 +1,28 @@
+name: ticket router
+target:
+  kind: python
+  function: ticket_router:route
+prompt: "{{ticket}}"
+checks:
+  - type: json
+    schema:
+      type: object
+      required: [label, urgent]
+      additionalProperties: false
+      properties:
+        label: { enum: [billing, account, bug, other] }
+        urgent: { type: boolean }
+cases:
+  - { id: double-charge, vars: { ticket: "I was charged twice this month" }, checks: [{ type: contains, any: ['"billing"'] }], critical: true }
+  - { id: refund, vars: { ticket: "Where is my refund?" }, checks: [{ type: contains, any: ['"billing"'] }] }
+  - { id: invoice, vars: { ticket: "Please resend the invoice" }, checks: [{ type: contains, any: ['"billing"'] }] }
+  - { id: password, vars: { ticket: "I forgot my password" }, checks: [{ type: contains, any: ['"account"'] }] }
+  - { id: locked, vars: { ticket: "Urgent: my profile is locked" }, checks: [{ type: contains, any: ['"account"'] }], critical: true }
+  - { id: login, vars: { ticket: "I cannot log in any more" }, checks: [{ type: contains, any: ['"account"'] }] }
+  - { id: login-page, vars: { ticket: "The login page rejects me" }, checks: [{ type: contains, any: ['"account"'] }] }
+  - { id: change-email, vars: { ticket: "Change my email address" }, checks: [{ type: contains, any: ['"account"'] }] }
+  - { id: crash, vars: { ticket: "The app has a crash on start" }, checks: [{ type: contains, any: ['"bug"'] }] }
+  - { id: freeze, vars: { ticket: "The screen freezes when I scroll" }, checks: [{ type: contains, any: ['"bug"'] }] }
+  - { id: blank, vars: { ticket: "I only see a blank page" }, checks: [{ type: contains, any: ['"bug"'] }] }
+  - { id: hours, vars: { ticket: "When are you open?" }, checks: [{ type: contains, any: ['"other"'] }] }
+  - { id: urgent-flag, vars: { ticket: "Fix this asap" }, checks: [{ type: matches, pattern: '"urgent": true' }] }

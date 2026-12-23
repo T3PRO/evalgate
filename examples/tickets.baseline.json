@@ -1,0 +1,162 @@
+{
+  "suite": "ticket router",
+  "target": "python: ticket_router:route",
+  "cases": [
+    {
+      "id": "double-charge",
+      "critical": true,
+      "samples": [
+        {
+          "output": "{\"label\": \"billing\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.001,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"billing\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "invoice",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"billing\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "password",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"account\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "locked",
+      "critical": true,
+      "samples": [
+        {
+          "output": "{\"label\": \"account\", \"urgent\": true}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "login",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"account\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "login-page",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"account\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "change-email",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"account\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "crash",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"bug\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"bug\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "blank",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"bug\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "hours",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"other\", \"urgent\": false}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "urgent-flag",
+      "critical": false,
+      "samples": [
+        {
+          "output": "{\"label\": \"other\", \"urgent\": true}",
+          "problems": [],
+          "seconds": 0.0,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

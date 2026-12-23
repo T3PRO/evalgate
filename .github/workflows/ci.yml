@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --all-extras
+      - run: uv run ruff check src tests examples benchmarks
+      - run: uv run ruff format --check src tests examples benchmarks
+      - run: uv run mypy
+      - run: uv run pytest --cov=evalgate --cov-fail-under=85
+      - name: The gate, on its own example
+        working-directory: examples
+        run: uv run evalgate run tickets.yaml --baseline tickets.baseline.json --junit results.xml
